@@ -1,0 +1,252 @@
+* {
+    box-sizing: border-box;
+}
+
+.container {
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body {
+    background-color: #eaeaea;
+}
+
+
+#Logout {
+    background-color: red;
+    border-radius: 10px;
+    color: silver;
+}
+
+#Logout:hover {
+    background-color: rgb(197, 74, 74);
+}
+
+/* Login Card Start */
+* {
+    font-family: "Poppins";
+}
+
+.Login-Card {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    overflow-y: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #dde5f4;
+    height: 100vh;
+}
+
+.screen-1 {
+    background: #f1f7fe;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    border-radius: 30px;
+    box-shadow: 0 0 2em #e6e9f9;
+    gap: 2em;
+}
+
+.screen-1 .logo {
+    margin-top: -3em;
+}
+
+.screen-1 .email {
+    background: white;
+    box-shadow: 0 0 2em #e6e9f9;
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    border-radius: 20px;
+    color: #4d4d4d;
+}
+
+.screen-1 .email input {
+    outline: none;
+    border: none;
+}
+
+/* .screen-1 .email input::-moz-placeholder {
+  color: black;
+  font-size: 0.9em;
+}
+.screen-1 .email input:-ms-input-placeholder {
+  color: black;
+  font-size: 0.9em;
+}
+.screen-1 .email input::placeholder {
+  color: black;
+  font-size: 0.9em;
+} */
+.screen-1 .email ion-icon {
+    color: #4d4d4d;
+    margin-bottom: -0.2em;
+}
+
+.screen-1 .password {
+    background: white;
+    box-shadow: 0 0 2em #e6e9f9;
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    border-radius: 20px;
+    color: #4d4d4d;
+}
+
+.screen-1 .password input {
+    outline: none;
+    border: none;
+}
+
+.screen-1 .password input::-moz-placeholder {
+    color: black;
+    font-size: 0.9em;
+}
+
+.screen-1 .password input:-ms-input-placeholder {
+    color: black;
+    font-size: 0.9em;
+}
+
+.screen-1 .password input::placeholder {
+    color: black;
+    font-size: 0.9em;
+}
+
+.screen-1 .password ion-icon {
+    color: #4d4d4d;
+    margin-bottom: -0.2em;
+}
+
+.screen-1 .password .show-hide {
+    margin-right: -5em;
+}
+
+.screen-1 .login {
+    padding: 1em;
+    background: #3e4684;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.screen-1 .footer {
+    display: flex;
+    font-size: 0.7em;
+    color: #5e5e5e;
+    gap: 14em;
+    padding-bottom: 10em;
+}
+
+.screen-1 .footer span {
+    cursor: pointer;
+}
+
+button {
+    cursor: pointer;
+}
+
+/*Login Card End*/
+
+/* Keep signup sizing independent of the shared page and input styles. */
+.signup-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #dde5f4;
+}
+
+.signup-page .signup-form {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+}
+
+.signup-page .Login-Card {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    overflow: visible;
+    padding: clamp(1rem, 4vw, 2rem);
+}
+
+.signup-page .screen-1 {
+    width: 100%;
+    max-width: 28rem;
+    min-width: 0;
+    padding: clamp(1rem, 4vw, 2rem);
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.signup-page .sec-2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.signup-page .sec-2 ion-icon {
+    flex: 0 0 1rem;
+    margin: 0;
+}
+
+.signup-page .sec-2 input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+}
+
+.signup-page .email:focus-within,
+.signup-page .password:focus-within {
+    outline: 2px solid #3e4684;
+    outline-offset: 2px;
+}
+
+.signup-page .footer {
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding-bottom: 0;
+}
+
+
+h1, h4, h3 {
+    text-align: center;
+}
+
+.Container {
+    margin-top: 50px;
+}
+
+
+input {
+    margin: 10px;
+}
+
+table, tr, th, td {
+    text-align: center;
+}
+
+table, input {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/*table, tr, th, td, tbody {*/
+/*    border-radius: 20px;*/
+/*}*/
