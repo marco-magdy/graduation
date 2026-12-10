@@ -1,5 +1,45 @@
+/* =========================================================
+   Journaling - Main Stylesheet
+   ---------------------------------------------------------
+   Sections:
+   1. Colors & base styles
+   2. Navbar
+   3. Alert messages (printed by class/Alert.php)
+   4. Login / Sign Up card
+   5. Home page (welcome card)
+   6. General elements (headings, inputs, tables)
+   7. Responsive (tablet & mobile)
+   ========================================================= */
+
+
+/* ---------- 1. Colors & base styles ---------- */
+
+:root {
+    --main-color: #4a54a3;      /* indigo - buttons & links */
+    --main-dark: #3e4684;       /* darker indigo - hover */
+    --accent-color: #f2786d;    /* salmon - the "J" in the logo */
+    --nav-color: #1f2347;       /* navbar background */
+    --bg-color: #f3f5fb;        /* page background */
+    --card-color: #ffffff;
+    --text-color: #2d3142;
+    --muted-text: #6b7280;
+    --border-color: #dfe3ee;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(31, 35, 71, 0.08);
+}
+
 * {
     box-sizing: border-box;
+}
+
+* {
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
 .container {
@@ -9,220 +49,361 @@
     margin-right: auto;
 }
 
-body {
-    background-color: #eaeaea;
+a {
+    color: var(--main-color);
 }
 
-
-#Logout {
-    background-color: red;
-    border-radius: 10px;
-    color: silver;
-}
-
-#Logout:hover {
-    background-color: rgb(197, 74, 74);
-}
-
-/* Login Card Start */
-* {
-    font-family: "Poppins";
-}
-
-.Login-Card {
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-    overflow-y: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #dde5f4;
-    height: 100vh;
-}
-
-.screen-1 {
-    background: #f1f7fe;
-    padding: 2em;
-    display: flex;
-    flex-direction: column;
-    border-radius: 30px;
-    box-shadow: 0 0 2em #e6e9f9;
-    gap: 2em;
-}
-
-.screen-1 .logo {
-    margin-top: -3em;
-}
-
-.screen-1 .email {
-    background: white;
-    box-shadow: 0 0 2em #e6e9f9;
-    padding: 1em;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5em;
-    border-radius: 20px;
-    color: #4d4d4d;
-}
-
-.screen-1 .email input {
-    outline: none;
-    border: none;
-}
-
-/* .screen-1 .email input::-moz-placeholder {
-  color: black;
-  font-size: 0.9em;
-}
-.screen-1 .email input:-ms-input-placeholder {
-  color: black;
-  font-size: 0.9em;
-}
-.screen-1 .email input::placeholder {
-  color: black;
-  font-size: 0.9em;
-} */
-.screen-1 .email ion-icon {
-    color: #4d4d4d;
-    margin-bottom: -0.2em;
-}
-
-.screen-1 .password {
-    background: white;
-    box-shadow: 0 0 2em #e6e9f9;
-    padding: 1em;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5em;
-    border-radius: 20px;
-    color: #4d4d4d;
-}
-
-.screen-1 .password input {
-    outline: none;
-    border: none;
-}
-
-.screen-1 .password input::-moz-placeholder {
-    color: black;
-    font-size: 0.9em;
-}
-
-.screen-1 .password input:-ms-input-placeholder {
-    color: black;
-    font-size: 0.9em;
-}
-
-.screen-1 .password input::placeholder {
-    color: black;
-    font-size: 0.9em;
-}
-
-.screen-1 .password ion-icon {
-    color: #4d4d4d;
-    margin-bottom: -0.2em;
-}
-
-.screen-1 .password .show-hide {
-    margin-right: -5em;
-}
-
-.screen-1 .login {
-    padding: 1em;
-    background: #3e4684;
-    color: white;
-    border: none;
-    border-radius: 30px;
-    font-weight: 600;
-}
-
-.screen-1 .footer {
-    display: flex;
-    font-size: 0.7em;
-    color: #5e5e5e;
-    gap: 14em;
-    padding-bottom: 10em;
-}
-
-.screen-1 .footer span {
-    cursor: pointer;
+a:hover {
+    color: var(--main-dark);
 }
 
 button {
     cursor: pointer;
 }
 
-/*Login Card End*/
 
-/* Keep signup sizing independent of the shared page and input styles. */
+/* ---------- 2. Navbar ---------- */
+
+/* bootstrap's .bg-dark uses !important, so we need it here too */
+.site-navbar.bg-dark {
+    background-color: var(--nav-color) !important;
+}
+
+.site-navbar {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* when an alert is printed before <!DOCTYPE>, the browser ignores letter case
+   in class names, so ".Container" (margin-top: 50px) would also hit this div */
+.site-navbar > .container {
+    margin-top: 0;
+}
+
+.site-navbar .navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.brand-accent {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.site-navbar .nav-link {
+    color: #c9cce0;
+    font-weight: 500;
+    padding: 8px 16px !important;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-navbar .nav-item + .nav-item {
+    margin-left: 6px;
+}
+
+/* Logout looks like a small outlined button */
+.site-navbar .nav-link.nav-logout-link {
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+}
+
+.site-navbar .nav-link.nav-logout-link:hover {
+    color: #ffffff;
+    background-color: var(--accent-color);
+}
+
+.site-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.site-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(242, 120, 109, 0.4);
+}
+
+#Logout {
+    background-color: var(--accent-color);
+    border-radius: 10px;
+    color: #ffffff;
+}
+
+#Logout:hover {
+    background-color: #d9605a;
+}
+
+
+/* ---------- 3. Alert messages ---------- */
+/* These divs come from class/Alert.php (we only style them here) */
+
+.alert-success,
+.alert-danger {
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+}
+
+.alert-success {
+    background-color: #e3f6ea;
+    color: #1d6b3c;
+    border-bottom-color: #bfe8cd;
+}
+
+.alert-danger {
+    background-color: #fdecea;
+    color: #a8322b;
+    border-bottom-color: #f7c9c4;
+}
+
+
+/* ---------- 4. Login / Sign Up card ---------- */
+
+/* the whole page on SignIn.php and SignUp.php */
 .signup-page {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    min-height: 100dvh;
-    background: #dde5f4;
+    background: linear-gradient(160deg, #eef1fb 0%, #dde5f4 100%);
 }
 
 .signup-page .signup-form {
     display: flex;
     flex: 1;
     min-width: 0;
+    margin: 0;
 }
 
-.signup-page .Login-Card {
+/* centers the card on the page */
+.Login-Card {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    display: flex;
     flex: 1;
+    justify-content: center;
+    align-items: center;
     min-width: 0;
-    height: auto;
-    overflow: visible;
-    padding: clamp(1rem, 4vw, 2rem);
+    padding: 40px 16px;
 }
 
-.signup-page .screen-1 {
+/* the white card */
+.screen-1 {
     width: 100%;
-    max-width: 28rem;
-    min-width: 0;
-    padding: clamp(1rem, 4vw, 2rem);
-    gap: clamp(1rem, 3vw, 2rem);
+    max-width: 420px;
+    background: var(--card-color);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
 }
 
-.signup-page .sec-2 {
+.screen-1 .logo {
+    margin-top: -3em;
+}
+
+/* title at the top of the card */
+.auth-header {
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.auth-logo {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background-color: var(--nav-color);
+    color: var(--accent-color);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 56px;
+}
+
+.auth-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0 0 6px;
+    color: var(--text-color);
+}
+
+.auth-subtitle {
+    font-size: 0.9rem;
+    color: var(--muted-text);
+    margin: 0;
+}
+
+/* one form field = label + input box */
+.screen-1 .email,
+.screen-1 .password {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text-color);
+}
+
+.screen-1 .email label,
+.screen-1 .password label {
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+/* the input box with the icon inside */
+.screen-1 .sec-2 {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 10px;
     min-width: 0;
+    padding: 0 14px;
+    background-color: #f8f9fd;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
-.signup-page .sec-2 ion-icon {
-    flex: 0 0 1rem;
+.screen-1 .sec-2:focus-within {
+    background-color: #ffffff;
+    border-color: var(--main-color);
+    box-shadow: 0 0 0 3px rgba(74, 84, 163, 0.15);
+}
+
+.screen-1 .email ion-icon,
+.screen-1 .password ion-icon {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: var(--muted-text);
     margin: 0;
 }
 
-.signup-page .sec-2 input {
+.screen-1 .email input,
+.screen-1 .password input {
     flex: 1;
     width: 100%;
     min-width: 0;
-    min-height: 2.75rem;
+    height: 46px;
     margin: 0;
     padding: 0;
+    outline: none;
+    border: none;
+    background: transparent;
+    text-align: left;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+.screen-1 .email input::placeholder,
+.screen-1 .password input::placeholder {
+    color: #a0a6b8;
+    font-size: 0.9rem;
+}
+
+.screen-1 .password .show-hide {
+    margin-right: -5em;
+}
+
+/* submit button */
+.screen-1 .login {
+    margin-top: 6px;
+    padding: 13px;
+    background: var(--main-color);
+    color: #ffffff;
     font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    transition: background-color 0.2s;
 }
 
-.signup-page .email:focus-within,
-.signup-page .password:focus-within {
-    outline: 2px solid #3e4684;
-    outline-offset: 2px;
+.screen-1 .login:hover {
+    background: var(--main-dark);
 }
 
-.signup-page .footer {
+.screen-1 .login:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 84, 163, 0.3);
+}
+
+/* links under the button */
+.screen-1 .footer {
+    display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.75rem 1rem;
-    padding-bottom: 0;
+    gap: 8px 16px;
+    font-size: 0.85rem;
+    color: var(--muted-text);
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
 }
 
+.screen-1 .footer a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.screen-1 .footer a:hover {
+    text-decoration: underline;
+}
+
+.screen-1 .footer span {
+    cursor: pointer;
+}
+
+.screen-1 .footer span:hover {
+    color: var(--main-color);
+}
+
+.auth-switch {
+    margin: 0;
+}
+
+
+/* ---------- 5. Home page (welcome card) ---------- */
+
+.home-section {
+    max-width: 900px;
+    margin: 48px auto;
+    padding: 0 16px;
+}
+
+.welcome-card {
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 48px 32px;
+    text-align: center;
+    border-top: 5px solid var(--accent-color);
+}
+
+.welcome-card h3 {
+    font-size: 1.9rem;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: var(--text-color);
+}
+
+.welcome-text {
+    color: var(--muted-text);
+    font-size: 1rem;
+    margin: 0;
+}
+
+
+/* ---------- 6. General elements ---------- */
 
 h1, h4, h3 {
     text-align: center;
@@ -231,7 +412,6 @@ h1, h4, h3 {
 .Container {
     margin-top: 50px;
 }
-
 
 input {
     margin: 10px;
@@ -250,3 +430,58 @@ table, input {
 /*table, tr, th, td, tbody {*/
 /*    border-radius: 20px;*/
 /*}*/
+
+
+/* ---------- 7. Responsive ---------- */
+
+/* tablet and mobile: navbar menu opens below the logo */
+@media (max-width: 991px) {
+    .site-navbar .navbar-collapse {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .site-navbar .nav-item + .nav-item {
+        margin-left: 0;
+        margin-top: 6px;
+    }
+
+    .site-navbar .nav-link.nav-logout-link {
+        display: inline-block;
+    }
+}
+
+/* mobile */
+@media (max-width: 576px) {
+    .Login-Card {
+        padding: 24px 12px;
+        align-items: flex-start;
+    }
+
+    .screen-1 {
+        padding: 28px 20px;
+        border-radius: 16px;
+    }
+
+    .auth-title {
+        font-size: 1.35rem;
+    }
+
+    .screen-1 .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .home-section {
+        margin: 24px auto;
+    }
+
+    .welcome-card {
+        padding: 32px 20px;
+    }
+
+    .welcome-card h3 {
+        font-size: 1.4rem;
+    }
+}
